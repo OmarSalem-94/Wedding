@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Noha & Her Groom - Wedding Invitation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --royal-gold: #b38b59;
+        --deep-gold: #8c6d45;
+        --bg-silk: #faf9f6;
+    }
+    body { 
+        background-color: var(--bg-silk); 
+        color: #2d2d2d;
+        font-family: 'Montserrat', sans-serif;
+    }
+    .font-serif-lux { font-family: 'Cinzel', serif; }
+    .font-arabic-lux { font-family: 'Amiri', serif; }
+    
+    .gold-button {
+        background: linear-gradient(135deg, var(--royal-gold), var(--deep-gold));
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        letter-spacing: 2px;
+    }
+    .gold-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(179, 139, 89, 0.3);
+    }
+    .card-border {
+        border: 1px solid rgba(179, 139, 89, 0.2);
+    }
+    .divider {
+        width: 60px;
+        height: 1px;
+        background-color: var(--royal-gold);
+        margin: 20px auto;
+        opacity: 0.6;
+    }
+    /* تأثير الأنيميشن عند الفتح */
+    .fade-in {
+        animation: fadeIn 1.5s ease-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body class="fade-in">
+
+<main class="min-h-screen flex flex-col items-center justify-center py-16 px-6">
+    
+    <div class="text-center mb-12">
+        <span class="text-[10px] tracking-[0.5em] text-gray-400 uppercase mb-4 block">You are cordially invited to</span>
+        <h1 class="font-serif-lux text-5xl md:text-7xl text-[#b38b59] mb-2">NOHA</h1>
+        <div class="divider"></div>
+        <p class="font-arabic-lux text-2xl tracking-widest text-gray-600 italic">حفل زفاف نهى</p>
+    </div>
+
+    <div class="max-w-md w-full bg-white card-border p-10 md:p-12 shadow-sm relative">
+        <div class="absolute top-0 left-0 w-16 h-16 border-t border-l border-[#b38b59]/30"></div>
+        <div class="absolute bottom-0 right-0 w-16 h-16 border-b border-r border-[#b38b59]/30"></div>
+
+        <div class="text-center mb-10">
+            <p class="font-serif-lux text-sm tracking-widest text-[#b38b59] mb-4">THE CELEBRATION</p>
+            <p class="font-arabic-lux text-xl mb-1">الأربعاء، ١٣ يناير ٢٠٢٧</p>
+            <p class="text-gray-400 text-xs tracking-widest">ATLANTIS THE ROYAL, DUBAI</p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-8">
+            <div class="relative">
+                <label class="text-[10px] uppercase tracking-widest text-gray-400 mb-1 block">Full Guest Name</label>
+                <input name="guest_name" type="text" required 
+                    class="w-full bg-transparent border-b border-gray-200 py-2 focus:border-[#b38b59] focus:ring-0 outline-none transition-colors text-center font-arabic-lux text-xl"
+                    placeholder="الاسم بالكامل">
+            </div>
+
+            <div class="py-4">
+                <p class="text-[10px] uppercase tracking-widest text-gray-400 text-center mb-6">Will you join us?</p>
+                <div class="flex justify-around gap-4">
+                    <label class="cursor-pointer group text-center flex-1">
+                        <input type="radio" name="attendance" value="نعم" required class="hidden peer">
+                        <div class="border border-gray-100 py-3 rounded-sm peer-checked:border-[#b38b59] peer-checked:text-[#b38b59] transition-all group-hover:bg-gray-50">
+                            <span class="font-arabic-lux">بكل سرور</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer group text-center flex-1">
+                        <input type="radio" name="attendance" value="لا" class="hidden peer">
+                        <div class="border border-gray-100 py-3 rounded-sm peer-checked:border-[#b38b59] peer-checked:text-[#b38b59] transition-all group-hover:bg-gray-50">
+                            <span class="font-arabic-lux">للأسف أعتذر</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-[10px] uppercase tracking-widest text-gray-400 mb-2 block text-center">Number of Guests</label>
+                <select name="guests_count" class="w-full bg-transparent border-b border-gray-200 py-2 focus:border-[#b38b59] focus:ring-0 outline-none text-center font-arabic-lux">
+                    <option value="1">فرد واحد</option>
+                    <option value="2">فردين</option>
+                    <option value="3">3 أفراد</option>
+                </select>
+            </div>
+
+            <button type="submit" id="btn-submit" class="w-full gold-button text-white py-4 font-serif-lux text-xs uppercase font-bold shadow-md">
+                Confirm Attendance
+            </button>
+        </form>
+
+        <div id="success-msg" class="hidden text-center py-6 animate-pulse">
+            <p class="font-arabic-lux text-2xl text-[#b38b59] mb-2">نشكركم على الرد</p>
+            <p class="text-xs tracking-widest text-gray-400 uppercase">See you at Atlantis!</p>
+        </div>
+    </div>
+
+    <footer class="mt-12 text-center">
+        <p class="text-[10px] tracking-[0.4em] text-gray-400 uppercase">© 2027 Noha's Wedding</p>
+    </footer>
+</main>
+
+<script>
+    // اللينك بتاعك اللي شغال
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxBWkWKaRj3sJ74iPH8cqz98c6FwFAxKUUSyN7LwuaO8D5qvva4Bxx25Q-qOSEjh-DI/exec'; 
+    const form = document.getElementById('rsvp-form');
+    const btn = document.getElementById('btn-submit');
+    const msg = document.getElementById('success-msg');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = 'SENDING...';
+
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+        for (const pair of formData) {
+            params.append(pair[0], pair[1]);
+        }
+
+        fetch(scriptURL, { 
+            method: 'POST', 
+            body: params,
+            mode: 'no-cors' 
+        })
+        .then(() => {
+            form.classList.add('hidden');
+            msg.classList.remove('hidden');
+        })
+        .catch(error => {
+            btn.disabled = false;
+            btn.innerText = 'TRY AGAIN';
+            console.error('Error!', error.message);
+        });
+    });
+</script>
+
+</body></html>
